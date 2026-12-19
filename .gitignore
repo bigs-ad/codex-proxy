@@ -21,6 +21,16 @@
 !/tests/
 /tests/*
 !/tests/Test-Profiles.ps1
+!/tests/macos.zsh
+!/macos/
+/macos/*
+!/macos/README.md
+!/macos/Install.command
+!/macos/Uninstall.command
+!/macos/Diagnose.command
+!/macos/launcher.zsh
+!/macos/setup.zsh
+!/macos/dock.js
 !/legacy/
 /legacy/*
 !/legacy/README.md

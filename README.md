@@ -1,10 +1,15 @@
 # Codex、ChatGPT 和 Skydive 分应用代理
 
-Windows 上，让指定进程使用本机代理，**不用开 TUN，也不用换掉官方启动入口**。适合浏览器能用，但 Codex 经常提示“正在重新连接”、`durable` 反复报错，或 Skydive 没有使用系统代理的情况。
+两种方案都不需要开 TUN，也不修改官方应用。请按系统选择：
+
+- **[macOS：ChatGPT 桌面版](macos/README.md)**：用独立启动器给应用及支持代理的后台连接设置代理，可替换 Dock 入口。不使用 ProxyBridge，不覆盖独立 CLI 或 Skydive。
+- **[Windows：Codex、ChatGPT 和 Skydive](#windows)**：用 ProxyBridge 按进程转发，保留官方启动入口。
 
 这是社区配置和排查指南，不是 OpenAI 官方项目。你需要自己的可用代理，本仓库不提供节点、订阅或第三方安装包。
 
-## 选一个配置
+## Windows
+
+### 选一个配置
 
 | 你想解决的问题 | 下载配置 | 查看规则 |
 | --- | --- | --- |
