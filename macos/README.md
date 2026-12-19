@@ -12,6 +12,8 @@
 
 ## 验证和排查
 
+安装时会用 macOS 的 `codesign` 核对目标应用签名、开发团队 `2DC432GLL2` 和标识 `com.openai.codex`。不接受同名的未签名副本。若官方变更签名或标识，请先核对来源并更新安装器，不要跳过校验。
+
 - 发消息时双击 [Diagnose.command](Diagnose.command)，检查端口和 ChatGPT / Codex 相关进程到该端口的 TCP 连接。检查只读，不读取聊天记录。瞬时快照可能漏掉短连接，也可能包含同名进程。
 - 同时查看本地代理日志，确认目标域名命中预期节点而非 DIRECT。能连接本机端口不代表上游可用。若仍重连，检查代理是否支持长连接、是否误开原版，以及桌面日志中 `hostId=durable` 的状态。不要公开原始日志。
 - 更换端口或官方应用路径后重新运行安装程序。旧版启动器会备份到 `~/Library/Application Support/codex-proxy-mac/backup.*`。代理未启动或找不到目标时启动器会提示并退出。

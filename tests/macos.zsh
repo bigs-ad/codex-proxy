@@ -19,6 +19,11 @@ done
 mkdir -p "$dest"
 if install_launcher "$app" 7897; then exit 1; fi
 rmdir "$dest"
+if install_launcher "$app" 7897; then exit 1; fi
+[[ ! -e "$dest" ]]
+# Only the unsigned test fixture needs a simulated signature check.
+ln -s /usr/bin/true "$tmp/bin/codesign"
+export PATH="$tmp/bin:$PATH"
 install_launcher "$app" 7897
 managed
 [[ $(field "$dest" ProxyPort) == 7897 ]]

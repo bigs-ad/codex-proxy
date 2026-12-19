@@ -27,13 +27,17 @@ archive_launcher() {
 install_launcher() (
   local app="$1" port="$2" icon stage info backup=''
   valid_port "$port" || { print -u2 '端口必须是 1 到 65535 的整数。'; exit 1; }
-  [[ -x "$app/Contents/MacOS/ChatGPT" && "${app:A}" != "${dest:A}" ]] || {
+  [[ "$app" == /* && -x "$app/Contents/MacOS/ChatGPT" && "${app:A}" != "${dest:A}" ]] || {
     print -u2 '请选择官方 ChatGPT.app。'; exit 1
   }
   if [[ -e "$dest" || -L "$dest" ]] && ! managed; then
     print -u2 "已有其他应用或旧启动器，未覆盖：$dest"
     exit 1
   fi
+  codesign --verify -R '= anchor apple generic and certificate leaf[subject.OU] = "2DC432GLL2" and identifier "com.openai.codex"' "$app" || {
+    print -u2 '无法验证 ChatGPT 官方签名，未安装。请检查应用来源和路径。'
+    exit 1
+  }
   icon=$(field "$app" CFBundleIconFile)
   [[ "$icon" == *.icns ]] || icon+=.icns
   [[ "$icon" != */* && -f "$app/Contents/Resources/$icon" ]] || {
